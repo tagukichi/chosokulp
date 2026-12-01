@@ -67,6 +67,8 @@ if (!$OPT['no-columns']) {
 		$p->post_content  = substr($raw, strlen($m[0]));
 		$POSTS[]          = $p;
 	}
+	// WordPress と同じく、新しい記事から順に並べる
+	usort($POSTS, function ($a, $b) { return strcmp($b->post_date, $a->post_date); });
 	if ($OPT['demo']) {
 		$demo = array('市街化調整区域で建築できるか確認する手順', '用途地域の調べ方と、建てられる建物の違い', '解体費用の相場と、見積もりで確認したいポイント', '周辺取引事例の調べ方と、価格の根拠のまとめ方');
 		foreach ($demo as $i => $t) {
