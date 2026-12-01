@@ -41,6 +41,7 @@ class Stub_Post {
 	public $ID, $post_title, $post_name, $post_content, $post_excerpt, $post_date, $post_modified, $category, $post_type = 'post';
 }
 $POSTS = array();
+$CATS  = array();
 if (!$OPT['no-columns']) {
 	$files = glob($ROOT . '/columns/*.html');
 	sort($files);
@@ -66,6 +67,11 @@ if (!$OPT['no-columns']) {
 		$p->category      = isset($meta['category']) ? $meta['category'] : '';
 		$p->post_content  = substr($raw, strlen($m[0]));
 		$POSTS[]          = $p;
+	}
+	// カテゴリーに ID を振る
+	$CATS = array();
+	foreach ($POSTS as $p) {
+		if ($p->category !== '' && !isset($CATS[$p->category])) { $CATS[$p->category] = 10 + count($CATS); }
 	}
 	// WordPress と同じく、新しい記事から順に並べる
 	usort($POSTS, function ($a, $b) { return strcmp($b->post_date, $a->post_date); });
@@ -199,11 +205,13 @@ function get_queried_object_id() { global $Q; if ($Q['post']) { return $Q['post'
 function get_queried_object() { global $Q; return $Q['post']; }
 function get_post($id = null) { global $POSTS, $Q, $post; if ($id === null) { return $post; } foreach (array_merge($POSTS, $Q['post'] ? array($Q['post']) : array()) as $p) { if ($p->ID === (int) $id) { return $p; } } return null; }
 function get_posts($args = array()) {
-	global $POSTS;
+	global $POSTS, $CATS;
 	if (isset($args['meta_key'])) { return array(); } // 特商法ページの検索など
 	$out = array();
 	foreach ($POSTS as $p) {
-		if (!empty($args['post__not_in']) && in_array($p->ID, $args['post__not_in'], true)) { continue; }
+		if (!empty($args['post__not_in']) && in_array($p->ID, array_map('intval', $args['post__not_in']), true)) { continue; }
+		if (!empty($args['name']) && $p->post_name !== $args['name']) { continue; }
+		if (!empty($args['category__in']) && !in_array(isset($CATS[$p->category]) ? $CATS[$p->category] : 0, $args['category__in'], true)) { continue; }
 		$out[] = $p;
 	}
 	return array_slice($out, 0, isset($args['numberposts']) ? $args['numberposts'] : 5);
@@ -228,10 +236,35 @@ function get_the_date($fmt = 'Y.m.d', $id = null) { return stub_date('post_date'
 function get_the_modified_date($fmt = 'Y.m.d', $id = null) { return stub_date('post_modified', $fmt, $id); }
 function post_class($c = '') { echo 'class="' . esc_attr(trim($c . ' post type-post')) . '"'; }
 function the_content() { global $post; echo apply_filters('the_content', $post->post_content); }
-function has_post_thumbnail($id = null) { return false; }
-function get_the_post_thumbnail_url() { return ''; }
-function the_post_thumbnail() {}
-function get_the_category($id = null) { $p = $id ? get_post($id) : $GLOBALS['post']; if (!$p || $p->category === '') { return array(); } $c = new stdClass(); $c->term_id = 5; $c->name = $p->category; return array($c); }
+function stub_thumb_url($id = null) {
+	global $post, $ROOT, $STATIC;
+	$p = $id ? get_post($id) : $post;
+	if (!$p || $p->post_type !== 'post' || !file_exists($ROOT . '/columns/images/' . $p->post_name . '.jpg')) { return ''; }
+	return $STATIC === null ? 'file://' . $ROOT . '/columns/images/' . $p->post_name . '.jpg' : $STATIC . 'assets/columns/' . $p->post_name . '.jpg';
+}
+function has_post_thumbnail($id = null) { return stub_thumb_url($id) !== ''; }
+function get_the_post_thumbnail_url($id = null, $size = '') { return stub_thumb_url($id); }
+function get_the_post_thumbnail($id = null, $size = '', $attr = array()) {
+	$url = stub_thumb_url($id);
+	if ($url === '') { return ''; }
+	$a = '';
+	foreach ((array) $attr as $k => $v) { $a .= ' ' . $k . '="' . esc_attr($v) . '"'; }
+	if (strpos($a, ' alt=') === false) { $a .= ' alt=""'; }
+	return '<img src="' . esc_url($url) . '" width="1200" height="675"' . $a . '>';
+}
+function the_post_thumbnail($size = '', $attr = array()) { echo get_the_post_thumbnail(null, $size, $attr); }
+function wp_list_pluck($list, $field) { $o = array(); foreach ($list as $x) { $o[] = is_object($x) ? $x->$field : $x[$field]; } return $o; }
+function get_categories($args = array()) {
+	global $POSTS, $CATS;
+	$out = array();
+	foreach ($CATS as $name => $id) {
+		$c = new stdClass(); $c->term_id = $id; $c->name = $name; $c->count = 0;
+		foreach ($POSTS as $p) { if ($p->category === $name) { $c->count++; } }
+		$out[] = $c;
+	}
+	return $out;
+}
+function get_the_category($id = null) { global $CATS; $p = $id ? get_post($id) : $GLOBALS['post']; if (!$p || $p->category === '') { return array(); } $c = new stdClass(); $c->term_id = $CATS[$p->category]; $c->name = $p->category; return array($c); }
 function get_category_link($id) { return stub_column_url(); }
 function get_term_link($t) { return stub_column_url(); }
 function single_term_title($prefix = '', $display = true) { return ''; }

@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CHOSOKU_VER')) {
-	define('CHOSOKU_VER', '1.6.0');
+	define('CHOSOKU_VER', '1.7.0');
 }
 
 /**
@@ -65,6 +65,7 @@ add_filter('wp_resource_hints', 'chosoku_resource_hints', 10, 2);
 require get_theme_file_path('inc/customizer.php');
 require get_theme_file_path('inc/acf-fields.php');
 require get_theme_file_path('inc/column.php');
+require get_theme_file_path('inc/column-import.php');
 require get_theme_file_path('inc/seo.php');
 
 /**

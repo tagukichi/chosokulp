@@ -102,3 +102,83 @@ function chosoku_column_toc($content) {
 	return substr($content, 0, $pos) . $toc . substr($content, $pos);
 }
 add_filter('the_content', 'chosoku_column_toc', 20);
+
+/**
+ * 公開済みの記事のURLをスラッグから探す。見つからなければ空
+ *
+ * @param string $slug 投稿のスラッグ
+ * @return string
+ */
+function chosoku_column_url_by_slug($slug) {
+	static $cache = array();
+	if (!isset($cache[$slug])) {
+		$found          = get_posts(array('name' => $slug, 'post_type' => 'post', 'post_status' => 'publish', 'numberposts' => 1));
+		$cache[$slug] = !empty($found) ? (string) get_permalink($found[0]->ID) : '';
+	}
+	return $cache[$slug];
+}
+
+/**
+ * 本文中の記事どうしのリンク（href="#column-スラッグ"）を、その記事のURLに置き換える。
+ * リンク先がまだ公開されていなければ、リンクを外して文字だけ残す。
+ */
+function chosoku_column_links($content) {
+	if (strpos($content, '#column-') === false) {
+		return $content;
+	}
+	return preg_replace_callback(
+		'/<a\s[^>]*href="#column-([a-z0-9-]+)"[^>]*>(.*?)<\/a>/is',
+		function ($m) {
+			$url = chosoku_column_url_by_slug($m[1]);
+			return $url !== '' ? '<a href="' . esc_url($url) . '">' . $m[2] . '</a>' : $m[2];
+		},
+		$content
+	);
+}
+add_filter('the_content', 'chosoku_column_links', 9);
+
+/**
+ * 記事の下に出す関連記事。同じカテゴリーの記事を優先し、足りない分はサイドバーに出ていない記事で補う。
+ *
+ * @param int   $post_id 表示中の記事
+ * @param array $exclude 除外する記事（サイドバーに出している記事など）
+ * @param int   $num     件数
+ * @return WP_Post[]
+ */
+function chosoku_related_posts($post_id, $exclude = array(), $num = 3) {
+	$out = array();
+	$cat = chosoku_primary_category($post_id);
+	if ($cat) {
+		$out = get_posts(array(
+			'numberposts'  => $num,
+			'post_status'  => 'publish',
+			'category__in' => array((int) $cat->term_id),
+			'post__not_in' => array((int) $post_id),
+		));
+	}
+	if (count($out) < $num) {
+		$skip = array_merge(array((int) $post_id), array_map('intval', $exclude), wp_list_pluck($out, 'ID'));
+		$more = get_posts(array(
+			'numberposts'  => $num - count($out),
+			'post_status'  => 'publish',
+			'post__not_in' => $skip,
+		));
+		$out  = array_merge($out, $more);
+	}
+	return $out;
+}
+
+/**
+ * サイドバーの「他の記事」（新しい順。表示中の記事は除く）
+ *
+ * @param int $post_id 表示中の記事（一覧なら 0）
+ * @param int $num     件数
+ * @return WP_Post[]
+ */
+function chosoku_side_posts($post_id = 0, $num = 5) {
+	return get_posts(array(
+		'numberposts'  => $num,
+		'post_status'  => 'publish',
+		'post__not_in' => $post_id ? array((int) $post_id) : array(),
+	));
+}

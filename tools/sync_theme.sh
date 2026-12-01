@@ -20,6 +20,13 @@ mkdir -p "$T/assets/img/screens"
 cp v2/assets/screens/*.jpg "$T/assets/img/screens/"
 cp v2/assets/logo-chohaya.png "$T/assets/img/logo-chohaya.png"
 
+# コラムの原稿とアイキャッチ画像（テーマに同梱して、管理画面から下書きとして取り込めるようにする）
+rm -rf "$T/bundled-columns" "$T/assets/img/columns" v2/assets/columns
+mkdir -p "$T/bundled-columns" "$T/assets/img/columns" v2/assets/columns
+cp columns/[0-9]*.html "$T/bundled-columns/"
+cp columns/images/*.jpg "$T/assets/img/columns/"
+cp columns/images/*.jpg v2/assets/columns/
+
 # 確認用の特商法ページ（未入力の状態）
 php tools/render_theme.php tokusho v2/tokusho.html --static=
 

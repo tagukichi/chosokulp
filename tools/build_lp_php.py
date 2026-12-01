@@ -69,6 +69,9 @@ base = len(ai_lines[0]) - len(ai_lines[0].lstrip('\t'))
 ai_mock = '\n'.join(('\t' * (5 + (len(l) - len(l.lstrip('\t')) - base)) + l.lstrip('\t')) if l.strip() else '' for l in ai_lines)
 
 contact = old_php[old_php.index('\t<!-- ============================= お問い合わせ'):]
+# 前回の生成で後ろに付けた新着コラム欄は取り除く（何度実行しても同じ結果になるように）
+if '\t<!-- ============================= 新着コラム' in contact:
+    contact = contact[:contact.index('\t<!-- ============================= 新着コラム')].rstrip() + '\n</main>\n'
 
 d0 = html.index('<!-- 連携図')
 d_start = html.rfind('\n', 0, d0) + 1
@@ -335,7 +338,7 @@ for i, sv in enumerate(svgs, 1):
     io.open(why_dir + 'why-%02d.php' % i, 'w', encoding='utf-8').write(
         '<?php\n/**\n * 「選ばれる理由」%02d の SVG アニメーション（v2/index.html から生成）\n *\n * @package chosoku-lp\n */\n?>\n' % i + body + '\n')
 
-columns = '''	<!-- ============================= 新着コラム（公開済みの投稿があるときだけ表示） ============================= -->
+columns = '''	<!-- ============================= 新着コラム（公開済みの投稿があるときだけ表示。お問い合わせの下＝フッターの上） ============================= -->
 	<?php
 	// 「投稿ページ」が設定済みで、公開済みの記事があるときだけ表示する（初期の Hello world! などが出ないように）
 	$chosoku_column_url = chosoku_column_nav_url();
@@ -362,6 +365,9 @@ columns = '''	<!-- ============================= 新着コラム（公開済み�
 		</section>
 	<?php endif; ?>'''
 
-out = head + '\n\n'.join([hero, problem, solution, features, how, why, integration, faq, columns]) + '\n\n' + contact
+# 新着コラム欄は、お問い合わせの下（フッターのすぐ上）に置く
+assert contact.rstrip().endswith('</main>'), 'contact block must end with </main>'
+contact_body = contact.rstrip()[:-len('</main>')].rstrip()
+out = head + '\n\n'.join([hero, problem, solution, features, how, why, integration, faq]) + '\n\n' + contact_body + '\n\n' + columns + '\n</main>\n'
 io.open(REPO + 'wp-theme/chosoku-lp/template-parts/lp.php', 'w', encoding='utf-8').write(out)
 print('written', len(out.split('\n')), 'lines')
