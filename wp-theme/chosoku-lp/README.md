@@ -62,7 +62,7 @@ FAQ は **ACF（Advanced Custom Fields・無料版）** で、ホームページ
 - **description / OGP / canonical**：ページの種類ごとに出力します。記事は「抜粋」が説明文になります。
 - **シェア用画像**：記事のアイキャッチ → カスタマイザーのOGP画像 → 同梱の `assets/img/ogp.jpg` の順に使います。
 - **構造化データ（JSON-LD）**：トップページに SoftwareApplication と FAQPage、記事に BlogPosting とパンくずを出力します。
-  - カスタマイザー「SEO / OGP > 運営会社名」を入れると、提供元として会社名が入ります。
+  - 提供元の会社名は既定で「合同会社CHIMWORKS」（カスタマイザー「SEO / OGP > 運営会社名」で変更、空欄で非出力）。
   - 料金とレビューを載せていないため、Search Console の「ソフトウェア アプリ」に「offers がありません」などの指摘が出ることがあります。検索順位には影響しません。
 - **SEOプラグインとの併用**：Yoast SEO / All in One SEO / Rank Math / SEO SIMPLE PACK / The SEO Framework が有効なときは、
   重複を避けるため description・OGP・canonical・記事の構造化データをテーマからは出力しません（SoftwareApplication と FAQPage は出力します）。

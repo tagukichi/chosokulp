@@ -98,10 +98,10 @@ function chosoku_customize_register($wp_customize) {
 		'section'     => 'chosoku_seo',
 		'type'        => 'textarea',
 	));
-	$wp_customize->add_setting('chosoku_org_name', array('sanitize_callback' => 'sanitize_text_field'));
+	$wp_customize->add_setting('chosoku_org_name', array('default' => '合同会社CHIMWORKS', 'sanitize_callback' => 'sanitize_text_field'));
 	$wp_customize->add_control('chosoku_org_name', array(
 		'label'       => __('運営会社名（検索エンジン向けの情報）', 'chosoku-lp'),
-		'description' => __('入力すると、検索エンジンやAI向けの構造化データに「提供元」として会社名を出します。画面には表示されません。URLは「リンク・URL > 運営会社 URL」を使います。', 'chosoku-lp'),
+		'description' => __('検索エンジンやAI向けの構造化データに「提供元」として出す会社名です（画面には表示されません）。空欄にすると出力しません。URLは「リンク・URL > 運営会社 URL」を使います。', 'chosoku-lp'),
 		'section'     => 'chosoku_seo',
 		'type'        => 'text',
 	));

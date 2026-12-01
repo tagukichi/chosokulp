@@ -159,14 +159,18 @@ function chosoku_head_meta() {
 add_action('wp_head', 'chosoku_head_meta', 5);
 
 /**
- * 運営会社（構造化データ用）。カスタマイザーで会社名が未設定なら null
+ * 運営会社（構造化データ用）。カスタマイザーで会社名を空欄にすると null（出力しない）
  */
 function chosoku_org_schema() {
-	$name = trim((string) get_theme_mod('chosoku_org_name', ''));
+	$default = '合同会社CHIMWORKS';
+	$name    = trim((string) get_theme_mod('chosoku_org_name', $default));
 	if ($name === '') {
 		return null;
 	}
 	$org = array('@type' => 'Organization', 'name' => $name);
+	if ($name === $default) {
+		$org['alternateName'] = '合同会社チムワークス'; // 読みでも同じ会社だと判断できるように
+	}
 	$url = trim((string) get_theme_mod('chosoku_company_url', ''));
 	if ($url !== '' && $url !== '#') {
 		$org['url'] = $url;

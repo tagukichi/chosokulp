@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CHOSOKU_VER')) {
-	define('CHOSOKU_VER', '1.5.0');
+	define('CHOSOKU_VER', '1.5.1');
 }
 
 /**
