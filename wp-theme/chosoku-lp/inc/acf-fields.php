@@ -301,6 +301,58 @@ function chosoku_register_acf_fields() {
 		$fields[] = array('key' => 'field_chosoku_why_' . $n . '_desc', 'label' => '0' . $n . '：説明文', 'name' => 'why_' . $n . '_desc', 'type' => 'textarea', 'rows' => 2, 'new_lines' => '', 'placeholder' => $d['desc']);
 	}
 
+	/* -------- 特定商取引法に基づく表記（このテンプレートを選んだ固定ページで入力） -------- */
+	$tokusho_help = array(
+		'tokusho_seller'  => '料金を請求・受領する事業者（契約の相手方）を記載します。利用規約では、料金の請求・受領は VENTURE LINK 合同会社、サービスの提供・運営は 合同会社CHIMWORKS としています。',
+		'tokusho_manager' => '代表者または通信販売に関する業務の責任者の氏名。',
+		'tokusho_address' => '事業所の所在地（番地・建物名まで）。',
+		'tokusho_tel'     => '電話番号。「請求があった場合には、遅滞なく開示いたします。」とする方法もあります（要件は専門家にご確認ください）。',
+		'tokusho_email'   => 'お問い合わせを受け付けるメールアドレス。',
+		'tokusho_url'     => '空欄ならLPのURLを表示します。',
+		'tokusho_env'     => '推奨ブラウザなど。空欄なら行ごと表示しません。',
+	);
+	$tokusho_fields = array(
+		array(
+			'key'     => 'field_chosoku_tokusho_intro',
+			'label'   => '',
+			'name'    => '',
+			'type'    => 'message',
+			'message' => '各項目を入力してください。事業者情報（販売事業者〜メールアドレス）が空欄の項目は（　）の仮の文言を、その他の項目は既定の文言を表示します。<br>事業者向け（B2B）で、オンラインでの直接申込み・決済を行わない場合は、表記義務がないケースもあります。最終的な要否・記載内容は専門家にご確認ください。',
+		),
+	);
+	foreach (chosoku_tokusho_rows() as $row) {
+		$multi            = !in_array($row['name'], array('tokusho_tel', 'tokusho_email', 'tokusho_url', 'tokusho_manager'), true);
+		$tokusho_fields[] = array(
+			'key'          => 'field_chosoku_' . $row['name'],
+			'label'        => $row['label'],
+			'name'         => $row['name'],
+			'type'         => $row['name'] === 'tokusho_url' ? 'url' : ($multi ? 'textarea' : 'text'),
+			'rows'         => 2,
+			'new_lines'    => '',
+			'placeholder'  => $row['default'] !== '' ? $row['default'] : '',
+			'instructions' => isset($tokusho_help[$row['name']]) ? $tokusho_help[$row['name']] : '空欄なら、入力欄に薄く表示されている既定の文言を使います。',
+		);
+	}
+	acf_add_local_field_group(array(
+		'key'                   => 'group_chosoku_tokusho',
+		'title'                 => '特定商取引法に基づく表記',
+		'fields'                => $tokusho_fields,
+		'location'              => array(
+			array(
+				array(
+					'param'    => 'page_template',
+					'operator' => '==',
+					'value'    => 'template-tokusho.php',
+				),
+			),
+		),
+		'position'              => 'acf_after_title',
+		'style'                 => 'default',
+		'label_placement'       => 'top',
+		'instruction_placement' => 'label',
+		'active'                => true,
+	));
+
 	acf_add_local_field_group(array(
 		'key'                   => 'group_chosoku_lp',
 		'title'                 => '調速LP コンテンツ',

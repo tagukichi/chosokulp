@@ -47,8 +47,12 @@ $chosoku_column   = chosoku_column_nav_url();
 				<div class="footer-col">
 					<h4>会社・規約</h4>
 					<ul>
-						<li><a href="<?php echo esc_url($chosoku_company); ?>">運営会社</a></li>
-						<li><a href="<?php echo esc_url($chosoku_tokusho); ?>">特定商取引法に基づく表記</a></li>
+						<?php if ($chosoku_company !== '#') : // URL 未設定なら出さない ?>
+							<li><a href="<?php echo esc_url($chosoku_company); ?>">運営会社</a></li>
+						<?php endif; ?>
+						<?php if ($chosoku_tokusho !== '#') : // 特商法のページが無ければ出さない ?>
+							<li><a href="<?php echo esc_url($chosoku_tokusho); ?>">特定商取引法に基づく表記</a></li>
+						<?php endif; ?>
 						<li><a href="<?php echo esc_url($chosoku_privacy); ?>" target="_blank" rel="noopener">プライバシーポリシー</a></li>
 					</ul>
 				</div>

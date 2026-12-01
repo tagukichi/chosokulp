@@ -5,7 +5,7 @@
  *
  * 使い方:
  *   php tools/render_theme.php <context> <out.html> [オプション...]
- *     context   front | home | single:<slug> | page | 404
+ *     context   front | home | single:<slug> | page | tokusho | 404
  *     --static=<prefix>   確認用の静的版（v2/）向けのパスで書き出す。prefix は v2/ から見た相対パス（例: ../）
  *     --acf               ACF に一部入力がある状態を再現する
  *     --demo              コラム一覧にダミーの記事を足す（カードの並びの確認用）
@@ -101,6 +101,18 @@ if (strpos($CONTEXT, 'single:') === 0) {
 	$Q['loop'] = array($Q['post']);
 } elseif ($CONTEXT === 'home') {
 	$Q['loop'] = $POSTS;
+} elseif ($CONTEXT === 'tokusho') {
+	$p               = new Stub_Post();
+	$p->ID           = 60;
+	$p->post_title   = '特定商取引法に基づく表記';
+	$p->post_name    = 'tokusho';
+	$p->post_type    = 'page';
+	$p->post_content = '';
+	$p->post_date    = $p->post_modified = '2026-12-01 09:00:00';
+	$p->post_excerpt = '';
+	$Q['type']       = 'tokusho';
+	$Q['post']       = $p;
+	$Q['loop']       = array($p);
 } elseif ($CONTEXT === 'page') {
 	$p               = new Stub_Post();
 	$p->ID           = 50;
@@ -164,8 +176,9 @@ function wp_oembed_get($u) { return false; }
 function is_front_page() { global $Q; return $Q['type'] === 'front'; }
 function is_home() { global $Q; return $Q['type'] === 'home'; }
 function is_single() { global $Q; return $Q['type'] === 'single'; }
-function is_page() { global $Q; return $Q['type'] === 'page' || $Q['type'] === 'front'; }
-function is_singular($t = '') { global $Q; if ($t === 'post') { return $Q['type'] === 'single'; } return in_array($Q['type'], array('single', 'page', 'front'), true); }
+function is_page() { global $Q; return in_array($Q['type'], array('page', 'front', 'tokusho'), true); }
+function is_singular($t = '') { global $Q; if ($t === 'post') { return $Q['type'] === 'single'; } return in_array($Q['type'], array('single', 'page', 'front', 'tokusho'), true); }
+function current_user_can($cap) { return getenv('LOGGED_IN') === '1'; }
 function is_category() { return false; }
 function is_tag() { return false; }
 function is_tax() { return false; }
@@ -266,6 +279,9 @@ if ($OPT['acf']) {
 			'integration_media_image' => 'https://example.com/media.png',
 			'intro_video_url'         => getenv('VIDEO_URL') !== false ? getenv('VIDEO_URL') : 'https://www.youtube.com/watch?v=AbCdEfGhIjK&t=10s',
 			'intro_video_length'      => '約2分',
+			'tokusho_seller'          => '合同会社CHIMWORKS',
+			'tokusho_tel'             => '請求があった場合には、遅滞なく開示いたします。',
+			'tokusho_env'             => '最新版の Google Chrome / Microsoft Edge / Safari',
 		);
 		return isset($v[$name]) ? $v[$name] : '';
 	}
@@ -275,7 +291,7 @@ if ($OPT['acf']) {
 // テーマのファイルは、WordPress と同じくグローバルスコープで読み込む
 require $THEME . '/functions.php';
 // コラム一覧のURL・固定ページのURLは、スタブ側の値を返す
-$templates = array('front' => 'front-page.php', 'home' => 'index.php', 'single' => 'single.php', 'page' => 'page.php', '404' => '404.php');
+$templates = array('front' => 'front-page.php', 'home' => 'index.php', 'single' => 'single.php', 'page' => 'page.php', '404' => '404.php', 'tokusho' => 'template-tokusho.php');
 ob_start();
 include $THEME . '/' . $templates[$Q['type']];
 $html = ob_get_clean();

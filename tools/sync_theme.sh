@@ -3,7 +3,7 @@
 #   1. LP本体（template-parts/lp.php と「選ばれる理由」のSVG）を v2/index.html から生成
 #   2. style.css（テーマのヘッダー14行 + v2/style.css）
 #   3. JS と画面画像をコピー
-#   4. 確認用のコラムページ（v2/column/）をテーマの出力から書き出す
+#   4. 確認用の特商法ページ（v2/tokusho.html）とコラムページ（v2/column/）をテーマの出力から書き出す
 # 使い方: bash tools/sync_theme.sh   （リポジトリのルートで実行）
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -19,6 +19,9 @@ cp v2/script.js "$T/assets/js/lp.js"
 mkdir -p "$T/assets/img/screens"
 cp v2/assets/screens/*.jpg "$T/assets/img/screens/"
 cp v2/assets/logo-chohaya.png "$T/assets/img/logo-chohaya.png"
+
+# 確認用の特商法ページ（未入力の状態）
+php tools/render_theme.php tokusho v2/tokusho.html --static=
 
 # 確認用のコラムページ
 rm -rf v2/column

@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CHOSOKU_VER')) {
-	define('CHOSOKU_VER', '1.5.1');
+	define('CHOSOKU_VER', '1.6.0');
 }
 
 /**
@@ -279,6 +279,32 @@ function chosoku_tokusho_url() {
 		return get_permalink($pages[0]);
 	}
 	return '#';
+}
+
+/**
+ * 「特定商取引法に基づく表記」の項目（テンプレートの表示と ACF の入力欄で共通）
+ * placeholder … 未入力のとき（　）で出す仮の文言。空なら、未入力時は行ごと出さない
+ * default     … 未入力のとき使う既定の文言
+ *
+ * @return array
+ */
+function chosoku_tokusho_rows() {
+	return array(
+		array('name' => 'tokusho_seller', 'label' => '販売事業者', 'placeholder' => '（販売事業者名を記載）', 'default' => ''),
+		array('name' => 'tokusho_manager', 'label' => '運営統括責任者', 'placeholder' => '（代表者名を記載）', 'default' => ''),
+		array('name' => 'tokusho_address', 'label' => '所在地', 'placeholder' => '（住所を記載）', 'default' => ''),
+		array('name' => 'tokusho_tel', 'label' => '電話番号', 'placeholder' => '（電話番号を記載）', 'default' => ''),
+		array('name' => 'tokusho_email', 'label' => 'メールアドレス', 'placeholder' => '（連絡先メールアドレスを記載）', 'default' => ''),
+		array('name' => 'tokusho_url', 'label' => 'ホームページURL', 'placeholder' => '', 'default' => ''),
+		array('name' => 'tokusho_service', 'label' => '販売するサービス', 'placeholder' => '', 'default' => '不動産調査業務を支援するクラウド型ソフトウェア「調速（ちょーはや）」の利用提供（SaaS）。'),
+		array('name' => 'tokusho_price', 'label' => '販売価格', 'placeholder' => '', 'default' => '各プランの利用料金は、お見積り・お申込み時にご案内します（別途消費税）。'),
+		array('name' => 'tokusho_extra', 'label' => '商品代金以外の必要料金', 'placeholder' => '', 'default' => '初期申込金（お申込み時にご案内）。振込手数料等はお客様のご負担となります。'),
+		array('name' => 'tokusho_payment', 'label' => 'お支払い方法', 'placeholder' => '', 'default' => '銀行振込 ほか、お申込み時にご案内する方法。'),
+		array('name' => 'tokusho_payment_time', 'label' => 'お支払い時期', 'placeholder' => '', 'default' => '利用開始日までに、利用開始日からの1年分をお支払いいただきます。'),
+		array('name' => 'tokusho_delivery', 'label' => 'サービスの提供時期', 'placeholder' => '', 'default' => 'お申込み・入金の確認後、当社所定の手続きを経てアカウントを発行し、ご利用いただけます。'),
+		array('name' => 'tokusho_cancel', 'label' => '返品・キャンセルについて', 'placeholder' => '', 'default' => 'サービスの性質上、提供開始後の返金・返品はお受けできません。解約・更新については利用規約の定め（最低利用期間、更新拒絶の手続き等）に従います。'),
+		array('name' => 'tokusho_env', 'label' => '動作環境', 'placeholder' => '', 'default' => ''),
+	);
 }
 
 /**

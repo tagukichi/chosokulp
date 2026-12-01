@@ -1,54 +1,188 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 確認用の静的版。公開中のLP（https://usachim.com/cho-haya/）と重複するため検索に載せない -->
-  <meta name="robots" content="noindex, follow">
-  <title>特定商取引法に基づく表記｜調速（ちょーはや）</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>特定商取引法に基づく表記 | 調速（ちょーはや）</title>
+<!-- 確認用の静的版（テーマの出力を書き出したもの）。検索に載せない -->
+<meta name="robots" content="noindex, follow">
+<style>.column-toc { -webkit-user-select: none; user-select: none; }</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body class="legal-page">
-  <header class="site-header" id="top">
-    <nav class="nav container">
-      <a href="index.html" class="nav-logo" aria-label="調速（ちょーはや）不動産調査業務支援ソフト ホーム">
-        <img src="assets/logo-chohaya.png" alt="調速" class="logo-img logo-img--yoko" width="795" height="220">
-      </a>
-      <div class="nav-actions">
-        <a href="index.html#contact" class="btn btn-primary btn-sm">お問い合わせ</a>
-      </div>
-    </nav>
-  </header>
-  <main>
-    <article class="legal">
-      <a href="index.html" class="legal-back">← トップへ戻る</a>
-      <h1>特定商取引法に基づく表記</h1>
-			<p class="legal-note">※ 以下は記載例です。<span class="legal-ph">（　）</span>内は自社の情報に置き換えてください。事業者向け（B2B）で、オンラインでの直接申込み・決済を行わない場合、特定商取引法上の表記義務が課されないケースもあります。最終的な要否・記載内容は専門家にご確認ください。</p>
+<body class="tokusho">
+
+	<!-- スクロール進捗バー -->
+	<div class="scroll-progress" aria-hidden="true"></div>
+
+	<!-- ============================= HEADER ============================= -->
+	<header data-section="header" class="site-header" id="top">
+		<nav class="nav container">
+			<a href="index.html" class="nav-logo" aria-label="調速（ちょーはや）不動産調査業務支援ソフト ホーム">
+									<img src="assets/logo-chohaya.png" alt="調速" class="logo-img logo-img--yoko" width="795" height="220">
+							</a>
+
+			<ul class="nav-links">
+				<li><a href="index.html#problem">課題</a></li>
+				<li><a href="index.html#solution">特長</a></li>
+				<li><a href="index.html#features">機能</a></li>
+				<li><a href="index.html#how">使い方</a></li>
+				<li><a href="index.html#integration">案件管理表</a></li>
+				<li><a href="index.html#faq">FAQ</a></li>
+				<li><a href="column/index.html">コラム</a></li>			</ul>
+
+			<div class="nav-actions">
+				<a href="https://app.cho-haya.com/" class="nav-login" target="_blank" rel="noopener">ログイン</a>
+				<a href="index.html#contact" class="btn btn-primary btn-sm">お問い合わせ</a>
+			</div>
+
+			<button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mobileMenu">
+				<span class="hamburger-line"></span>
+				<span class="hamburger-line"></span>
+				<span class="hamburger-line"></span>
+			</button>
+
+			<div class="mobile-menu" id="mobileMenu">
+				<a href="index.html" class="mobile-menu-logo" aria-label="調速（ちょーはや）不動産調査業務支援ソフト ホーム">
+											<img src="assets/logo-chohaya.png" alt="調速" class="logo-img" width="795" height="220">
+									</a>
+				<ul>
+					<li><a href="index.html#problem">課題</a></li>
+					<li><a href="index.html#solution">特長</a></li>
+					<li><a href="index.html#features">機能</a></li>
+					<li><a href="index.html#how">使い方</a></li>
+					<li><a href="index.html#integration">案件管理表</a></li>
+					<li><a href="index.html#faq">FAQ</a></li>
+				<li><a href="column/index.html">コラム</a></li>					<li><a href="index.html#contact">お問い合わせ</a></li>
+				</ul>
+				<div class="mobile-menu-actions">
+					<a href="https://app.cho-haya.com/" class="btn btn-ghost" target="_blank" rel="noopener">ログイン</a>
+					<a href="index.html#contact" class="btn btn-primary">お問い合わせ</a>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<main>
+		<article class="legal">
+			<a href="index.html" class="legal-back">← トップへ戻る</a>
+			<h1>特定商取引法に基づく表記</h1>
 			<dl class="legal-table">
-				<div><dt>販売事業者</dt><dd><span class="legal-ph">（販売事業者名を記載）</span><br><small>※利用規約上、料金の請求・受領は VENTURE LINK 合同会社、サービスの提供・運営は 合同会社 CHIM WORKS が担当します。表記主体をご確認のうえ記載してください。</small></dd></div>
-				<div><dt>運営統括責任者</dt><dd><span class="legal-ph">（代表者名を記載）</span></dd></div>
-				<div><dt>所在地</dt><dd><span class="legal-ph">（住所を記載）</span></dd></div>
-				<div><dt>電話番号</dt><dd><span class="legal-ph">（電話番号を記載）</span><br><small>※お問い合わせはお問い合わせフォーム・メールにて承ります。</small></dd></div>
-				<div><dt>メールアドレス</dt><dd><span class="legal-ph">（連絡先メールアドレスを記載）</span></dd></div>
-				<div><dt>ホームページURL</dt><dd><span class="legal-ph">（LPのURLを記載）</span></dd></div>
-				<div><dt>販売するサービス</dt><dd>不動産調査業務を支援するクラウド型ソフトウェア「調速（ちょーはや）」の利用提供（SaaS）。</dd></div>
-				<div><dt>販売価格</dt><dd>各プランの利用料金は、お見積り・お申込み時にご案内します（別途消費税）。</dd></div>
-				<div><dt>商品代金以外の必要料金</dt><dd>初期申込金（お申込み時にご案内）。振込手数料等はお客様のご負担となります。</dd></div>
-				<div><dt>お支払い方法</dt><dd>銀行振込 ほか、お申込み時にご案内する方法。</dd></div>
-				<div><dt>お支払い時期</dt><dd>利用開始日までに、利用開始日からの1年分をお支払いいただきます。</dd></div>
-				<div><dt>サービスの提供時期</dt><dd>お申込み・入金の確認後、当社所定の手続きを経てアカウントを発行し、ご利用いただけます。</dd></div>
-				<div><dt>返品・キャンセルについて</dt><dd>サービスの性質上、提供開始後の返金・返品はお受けできません。解約・更新については利用規約の定め（最低利用期間、更新拒絶の手続き等）に従います。</dd></div>
-				<div><dt>動作環境</dt><dd>推奨ブラウザ等（必要に応じて記載）。</dd></div>
-			</dl>
-    </article>
-  </main>
-  <footer class="site-footer">
-    <div class="footer-bottom"><div class="container">
-      <p class="footer-copy">&copy; 2026 調速（ちょーはや）. All rights reserved.</p>
-    </div></div>
-  </footer>
+									<div>
+						<dt>販売事業者</dt>
+						<dd>
+							<span class="legal-ph">（販売事業者名を記載）</span>						</dd>
+					</div>
+									<div>
+						<dt>運営統括責任者</dt>
+						<dd>
+							<span class="legal-ph">（代表者名を記載）</span>						</dd>
+					</div>
+									<div>
+						<dt>所在地</dt>
+						<dd>
+							<span class="legal-ph">（住所を記載）</span>						</dd>
+					</div>
+									<div>
+						<dt>電話番号</dt>
+						<dd>
+							<span class="legal-ph">（電話番号を記載）</span>						</dd>
+					</div>
+									<div>
+						<dt>メールアドレス</dt>
+						<dd>
+							<span class="legal-ph">（連絡先メールアドレスを記載）</span>						</dd>
+					</div>
+									<div>
+						<dt>ホームページURL</dt>
+						<dd>
+							<a href="index.html">index.html</a>						</dd>
+					</div>
+									<div>
+						<dt>販売するサービス</dt>
+						<dd>
+							不動産調査業務を支援するクラウド型ソフトウェア「調速（ちょーはや）」の利用提供（SaaS）。						</dd>
+					</div>
+									<div>
+						<dt>販売価格</dt>
+						<dd>
+							各プランの利用料金は、お見積り・お申込み時にご案内します（別途消費税）。						</dd>
+					</div>
+									<div>
+						<dt>商品代金以外の必要料金</dt>
+						<dd>
+							初期申込金（お申込み時にご案内）。振込手数料等はお客様のご負担となります。						</dd>
+					</div>
+									<div>
+						<dt>お支払い方法</dt>
+						<dd>
+							銀行振込 ほか、お申込み時にご案内する方法。						</dd>
+					</div>
+									<div>
+						<dt>お支払い時期</dt>
+						<dd>
+							利用開始日までに、利用開始日からの1年分をお支払いいただきます。						</dd>
+					</div>
+									<div>
+						<dt>サービスの提供時期</dt>
+						<dd>
+							お申込み・入金の確認後、当社所定の手続きを経てアカウントを発行し、ご利用いただけます。						</dd>
+					</div>
+									<div>
+						<dt>返品・キャンセルについて</dt>
+						<dd>
+							サービスの性質上、提供開始後の返金・返品はお受けできません。解約・更新については利用規約の定め（最低利用期間、更新拒絶の手続き等）に従います。						</dd>
+					</div>
+							</dl>
+					</article>
+	</main>
+	<!-- ============================= FOOTER ============================= -->
+	<footer data-section="footer" class="site-footer">
+		<div class="container footer-inner">
+			<div class="footer-brand">
+				<a href="index.html" class="footer-logo-chip" aria-label="調速（ちょーはや）不動産調査業務支援ソフト ホーム">
+											<img src="assets/logo-chohaya.png" alt="調速" class="logo-img logo-img--yoko" width="795" height="220">
+									</a>
+				<p class="footer-tagline">不動産調査業務を支援する、<br>クラウド型ソフトウェア。</p>
+			</div>
+
+			<nav class="footer-nav" aria-label="フッターメニュー">
+				<div class="footer-col">
+					<h4>プロダクト</h4>
+					<ul>
+						<li><a href="index.html#solution">特長</a></li>
+						<li><a href="index.html#features">機能</a></li>
+						<li><a href="index.html#how">使い方</a></li>
+						<li><a href="index.html#integration">案件管理表</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4>サポート</h4>
+					<ul>
+						<li><a href="index.html#faq">よくある質問</a></li>
+						<li><a href="column/index.html">コラム</a></li>						<li><a href="index.html#contact">お問い合わせ</a></li>
+						<li><a href="https://app.cho-haya.com/" target="_blank" rel="noopener">ログイン ↗</a></li>
+					</ul>
+				</div>
+				<div class="footer-col">
+					<h4>会社・規約</h4>
+					<ul>
+																			<li><a href="tokusho.html">特定商取引法に基づく表記</a></li>
+												<li><a href="https://usachim.com/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a></li>
+					</ul>
+				</div>
+			</nav>
+		</div>
+
+		<div class="footer-bottom">
+			<div class="container">
+				<p class="footer-copy">&copy; 2026 調速（ちょーはや）. All rights reserved.</p>
+				<p class="footer-disclaimer">※ 調速は、不動産調査業務を支援するソフトウェアです。不動産の調査代行・評価・鑑定は行いません。各種法令・地価・取引価格等の最終確認は、一次情報源および宅地建物取引士の判断によります。</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="script.js"></script>
 </body>
 </html>
