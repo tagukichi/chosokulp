@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('CHOSOKU_VER')) {
-	define('CHOSOKU_VER', '1.4.2');
+	define('CHOSOKU_VER', '1.5.0');
 }
 
 /**
@@ -62,30 +62,10 @@ function chosoku_resource_hints($hints, $relation) {
 }
 add_filter('wp_resource_hints', 'chosoku_resource_hints', 10, 2);
 
-/**
- * description / OGP メタ（wp_head）
- */
-function chosoku_head_meta() {
-	$desc = get_theme_mod(
-		'chosoku_meta_description',
-		'「調速（ちょーはや）」は、中小不動産業者の不動産調査業務を支援するクラウド型ソフトウェアです。公的データの取得・整理から、AIによる価格の目安や提案文の下書き、価格の計算、プレゼンシートの作成、案件管理表への登録までを支援し、調査業務の生産性を高めます。'
-	);
-	$title = wp_get_document_title();
-	echo "\n" . '<meta name="description" content="' . esc_attr($desc) . '">' . "\n";
-	echo '<meta property="og:type" content="website">' . "\n";
-	echo '<meta property="og:locale" content="ja_JP">' . "\n";
-	echo '<meta property="og:title" content="' . esc_attr($title) . '">' . "\n";
-	echo '<meta property="og:description" content="' . esc_attr($desc) . '">' . "\n";
-	$ogimg = get_theme_mod('chosoku_og_image');
-	if ($ogimg) {
-		echo '<meta property="og:image" content="' . esc_url($ogimg) . '">' . "\n";
-	}
-	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
-}
-add_action('wp_head', 'chosoku_head_meta', 5);
-
 require get_theme_file_path('inc/customizer.php');
 require get_theme_file_path('inc/acf-fields.php');
+require get_theme_file_path('inc/column.php');
+require get_theme_file_path('inc/seo.php');
 
 /**
  * 外部リンク取得ヘルパー（カスタマイザー値 → 既定値）
@@ -236,6 +216,28 @@ function chosoku_faq_defaults() {
 		array('q' => '個人情報やデータは安全ですか？', 'a' => '物件住所はサーバー側で処理し、認証・通信は暗号化により保護しています。詳細はお問い合わせください。'),
 		array('q' => 'スマートフォンでも使えますか？', 'a' => 'はい。調査結果の閲覧と、案件管理表のすべての機能がスマホに対応しています。プレゼンシートの編集はPCで行ってください。'),
 	);
+}
+
+/**
+ * 表示する FAQ（ACF に入力があればそれを優先。質問が空の項目は除く。無ければ既定）
+ * LP の表示と構造化データで共通に使う。
+ *
+ * @return array
+ */
+function chosoku_faq_items() {
+	$items = array();
+	if (function_exists('get_field')) {
+		$pid = (int) get_option('page_on_front');
+		$pid = $pid ? $pid : null;
+		for ($i = 1; $i <= CHOSOKU_FAQ_MAX; $i++) {
+			$q = trim((string) get_field('faq_' . $i . '_q', $pid));
+			$a = trim((string) get_field('faq_' . $i . '_a', $pid));
+			if ($q !== '') {
+				$items[] = array('q' => $q, 'a' => $a);
+			}
+		}
+	}
+	return !empty($items) ? $items : chosoku_faq_defaults();
 }
 
 /**

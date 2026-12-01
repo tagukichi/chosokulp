@@ -9,6 +9,7 @@ $chosoku_logo    = chosoku_logo_url(); // ヘッダーと同じロゴ
 $chosoku_company  = chosoku_url('chosoku_company_url', '#');
 $chosoku_tokusho  = chosoku_tokusho_url();
 $chosoku_privacy  = chosoku_url('chosoku_privacy_url', 'https://usachim.com/privacy/');
+$chosoku_column   = chosoku_column_nav_url();
 ?>
 	<!-- ============================= FOOTER ============================= -->
 	<footer data-section="footer" class="site-footer">
@@ -28,17 +29,18 @@ $chosoku_privacy  = chosoku_url('chosoku_privacy_url', 'https://usachim.com/priv
 				<div class="footer-col">
 					<h4>プロダクト</h4>
 					<ul>
-						<li><a href="#solution">特長</a></li>
-						<li><a href="#features">機能</a></li>
-						<li><a href="#how">使い方</a></li>
-						<li><a href="#integration">案件管理表</a></li>
+						<li><a href="<?php echo esc_url(chosoku_anchor('#solution')); ?>">特長</a></li>
+						<li><a href="<?php echo esc_url(chosoku_anchor('#features')); ?>">機能</a></li>
+						<li><a href="<?php echo esc_url(chosoku_anchor('#how')); ?>">使い方</a></li>
+						<li><a href="<?php echo esc_url(chosoku_anchor('#integration')); ?>">案件管理表</a></li>
 					</ul>
 				</div>
 				<div class="footer-col">
 					<h4>サポート</h4>
 					<ul>
-						<li><a href="#faq">よくある質問</a></li>
-						<li><a href="#contact">お問い合わせ</a></li>
+						<li><a href="<?php echo esc_url(chosoku_anchor('#faq')); ?>">よくある質問</a></li>
+						<?php if ($chosoku_column !== '') : ?><li><a href="<?php echo esc_url($chosoku_column); ?>">コラム</a></li><?php endif; ?>
+						<li><a href="<?php echo esc_url(chosoku_anchor('#contact')); ?>">お問い合わせ</a></li>
 						<li><a href="<?php echo esc_url($chosoku_login); ?>" target="_blank" rel="noopener">ログイン ↗</a></li>
 					</ul>
 				</div>

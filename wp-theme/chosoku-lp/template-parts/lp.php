@@ -689,26 +689,7 @@ $chosoku_video   = chosoku_intro_video(); // 紹介動画（未設定なら null
 				<h2 class="section-title">よくあるご質問</h2>
 			</div>
 
-			<?php
-			// 既定のFAQ（ACF未入力時のフォールバック）
-			$faq_defaults = chosoku_faq_defaults();
-
-			// ACF（固定ページ）に入力があればそれを優先。質問が空の項目は非表示。
-			$faq_items = array();
-			if (function_exists('get_field')) {
-				$lp_pid = (int) get_option('page_on_front');
-				for ($i = 1; $i <= CHOSOKU_FAQ_MAX; $i++) {
-					$q = trim((string) get_field('faq_' . $i . '_q', $lp_pid ? $lp_pid : null));
-					$a = trim((string) get_field('faq_' . $i . '_a', $lp_pid ? $lp_pid : null));
-					if ($q !== '') {
-						$faq_items[] = array('q' => $q, 'a' => $a);
-					}
-				}
-			}
-			if (empty($faq_items)) {
-				$faq_items = $faq_defaults;
-			}
-			?>
+			<?php $faq_items = chosoku_faq_items(); // ACF優先・未入力は既定（構造化データと共通） ?>
 			<div class="faq-list reveal">
 				<?php foreach ($faq_items as $faq) : ?>
 					<details class="faq-item">
@@ -719,6 +700,33 @@ $chosoku_video   = chosoku_intro_video(); // 紹介動画（未設定なら null
 			</div>
 		</div>
 	</section>
+
+	<!-- ============================= 新着コラム（公開済みの投稿があるときだけ表示） ============================= -->
+	<?php
+	// 「投稿ページ」が設定済みで、公開済みの記事があるときだけ表示する（初期の Hello world! などが出ないように）
+	$chosoku_column_url = chosoku_column_nav_url();
+	$chosoku_recent     = $chosoku_column_url !== '' ? get_posts(array('numberposts' => 3, 'post_status' => 'publish')) : array();
+	if (!empty($chosoku_recent)) :
+		?>
+		<section data-section="columns" class="lp-columns section" id="columns">
+			<div class="container">
+				<div class="section-head reveal">
+					<p class="eyebrow">COLUMN</p>
+					<h2 class="section-title">不動産調査のお役立ちコラム</h2>
+				</div>
+				<div class="column-grid">
+					<?php
+					foreach ($chosoku_recent as $post) :
+						setup_postdata($post);
+						get_template_part('template-parts/column-card');
+					endforeach;
+					wp_reset_postdata();
+					?>
+				</div>
+				<p class="lp-columns-more reveal"><a href="<?php echo esc_url($chosoku_column_url); ?>" class="btn btn-outline">コラム一覧を見る</a></p>
+			</div>
+		</section>
+	<?php endif; ?>
 
 	<!-- ============================= お問い合わせ ============================= -->
 	<section data-section="contact" class="contact section" id="contact">

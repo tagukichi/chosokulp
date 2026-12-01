@@ -43,6 +43,30 @@ FAQ は **ACF（Advanced Custom Fields・無料版）** で、ホームページ
 - 回答内の改行はそのまま反映されます。
 - ACF が無効でもテーマは通常どおり動作します（既定のFAQを表示）。
 
+## コラム（投稿）
+投稿を公開すると、コラムとして表示されます（v1.5.0〜）。
+
+セットアップ：
+1. 初期の投稿「Hello world!」が残っていれば削除する。
+2. 固定ページ「コラム」（スラッグ `column`）を作り、**設定 > 表示設定 > 投稿ページ** に指定する。
+3. 投稿を公開する。
+
+表示されるもの：
+- コラム一覧（投稿ページ・カテゴリー・タグ）… `index.php`
+- 記事ページ … `single.php`（見出しh2が3つ以上なら目次を自動で挿入、記事の下にLPへの案内）
+- LPの「不動産調査のお役立ちコラム」欄（新着3件）と、ヘッダー・フッターの「コラム」リンク
+  - 投稿ページが設定済みで、公開済みの投稿があるときだけ表示します。
+- テンプレートを指定していない固定ページ … `page.php`／存在しないURL … `404.php`
+
+## SEO（検索エンジン・AI向けの情報）
+- **description / OGP / canonical**：ページの種類ごとに出力します。記事は「抜粋」が説明文になります。
+- **シェア用画像**：記事のアイキャッチ → カスタマイザーのOGP画像 → 同梱の `assets/img/ogp.jpg` の順に使います。
+- **構造化データ（JSON-LD）**：トップページに SoftwareApplication と FAQPage、記事に BlogPosting とパンくずを出力します。
+  - カスタマイザー「SEO / OGP > 運営会社名」を入れると、提供元として会社名が入ります。
+  - 料金とレビューを載せていないため、Search Console の「ソフトウェア アプリ」に「offers がありません」などの指摘が出ることがあります。検索順位には影響しません。
+- **SEOプラグインとの併用**：Yoast SEO / All in One SEO / Rank Math / SEO SIMPLE PACK / The SEO Framework が有効なときは、
+  重複を避けるため description・OGP・canonical・記事の構造化データをテーマからは出力しません（SoftwareApplication と FAQPage は出力します）。
+
 ### 紹介動画（ACF「紹介動画」タブ）
 動画URL（YouTube / Vimeo / MP4）または動画ファイルを設定すると、
 - 「使い方」セクションの3ステップの下に動画を埋め込み
@@ -94,9 +118,14 @@ chosoku-lp/
 ├─ header.php           <head>／ヘッダーナビ（ロゴはカスタマイザー対応）
 ├─ footer.php           フッター（各URLはカスタマイザー対応）
 ├─ front-page.php       トップ＝LP
-├─ index.php            フォールバック（同じくLP）
+├─ index.php            コラム一覧（投稿ページ・カテゴリーなど）
+├─ single.php           コラム記事
+├─ page.php             固定ページ（テンプレート未指定）
+├─ 404.php              ページが見つからないとき
 ├─ inc/customizer.php   カスタマイザー設定
 ├─ inc/acf-fields.php   ACF フィールド（固定ページで編集する項目）
+├─ inc/seo.php          description / OGP / canonical / 構造化データ
+├─ inc/column.php       コラムの共通処理（目次・一覧URLなど）
 ├─ template-parts/lp.php  LP本体（全セクション）
 └─ assets/
    ├─ css/（※スタイルは style.css に内包）

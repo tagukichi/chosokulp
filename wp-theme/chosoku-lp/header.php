@@ -8,6 +8,7 @@ $chosoku_login = chosoku_url('chosoku_login_url', 'https://app.cho-haya.com/');
 
 // ヘッダーロゴ: WP標準ロゴ（サイト基本情報 > ロゴ）→ 調速LP設定 > ロゴ → 同梱 の順で採用
 $chosoku_logo = chosoku_logo_url();
+$chosoku_column = chosoku_column_nav_url(); // コラム一覧（投稿ページ設定済み＋公開記事ありのときだけ）
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -34,17 +35,18 @@ $chosoku_logo = chosoku_logo_url();
 			</a>
 
 			<ul class="nav-links">
-				<li><a href="#problem">課題</a></li>
-				<li><a href="#solution">特長</a></li>
-				<li><a href="#features">機能</a></li>
-				<li><a href="#how">使い方</a></li>
-				<li><a href="#integration">案件管理表</a></li>
-				<li><a href="#faq">FAQ</a></li>
+				<li><a href="<?php echo esc_url(chosoku_anchor('#problem')); ?>">課題</a></li>
+				<li><a href="<?php echo esc_url(chosoku_anchor('#solution')); ?>">特長</a></li>
+				<li><a href="<?php echo esc_url(chosoku_anchor('#features')); ?>">機能</a></li>
+				<li><a href="<?php echo esc_url(chosoku_anchor('#how')); ?>">使い方</a></li>
+				<li><a href="<?php echo esc_url(chosoku_anchor('#integration')); ?>">案件管理表</a></li>
+				<li><a href="<?php echo esc_url(chosoku_anchor('#faq')); ?>">FAQ</a></li>
+				<?php if ($chosoku_column !== '') : ?><li><a href="<?php echo esc_url($chosoku_column); ?>">コラム</a></li><?php endif; ?>
 			</ul>
 
 			<div class="nav-actions">
 				<a href="<?php echo esc_url($chosoku_login); ?>" class="nav-login" target="_blank" rel="noopener">ログイン</a>
-				<a href="#contact" class="btn btn-primary btn-sm">お問い合わせ</a>
+				<a href="<?php echo esc_url(chosoku_anchor('#contact')); ?>" class="btn btn-primary btn-sm">お問い合わせ</a>
 			</div>
 
 			<button class="hamburger" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mobileMenu">
@@ -62,17 +64,18 @@ $chosoku_logo = chosoku_logo_url();
 					<?php endif; ?>
 				</a>
 				<ul>
-					<li><a href="#problem">課題</a></li>
-					<li><a href="#solution">特長</a></li>
-					<li><a href="#features">機能</a></li>
-					<li><a href="#how">使い方</a></li>
-					<li><a href="#integration">案件管理表</a></li>
-					<li><a href="#faq">FAQ</a></li>
-					<li><a href="#contact">お問い合わせ</a></li>
+					<li><a href="<?php echo esc_url(chosoku_anchor('#problem')); ?>">課題</a></li>
+					<li><a href="<?php echo esc_url(chosoku_anchor('#solution')); ?>">特長</a></li>
+					<li><a href="<?php echo esc_url(chosoku_anchor('#features')); ?>">機能</a></li>
+					<li><a href="<?php echo esc_url(chosoku_anchor('#how')); ?>">使い方</a></li>
+					<li><a href="<?php echo esc_url(chosoku_anchor('#integration')); ?>">案件管理表</a></li>
+					<li><a href="<?php echo esc_url(chosoku_anchor('#faq')); ?>">FAQ</a></li>
+				<?php if ($chosoku_column !== '') : ?><li><a href="<?php echo esc_url($chosoku_column); ?>">コラム</a></li><?php endif; ?>
+					<li><a href="<?php echo esc_url(chosoku_anchor('#contact')); ?>">お問い合わせ</a></li>
 				</ul>
 				<div class="mobile-menu-actions">
 					<a href="<?php echo esc_url($chosoku_login); ?>" class="btn btn-ghost" target="_blank" rel="noopener">ログイン</a>
-					<a href="#contact" class="btn btn-primary">お問い合わせ</a>
+					<a href="<?php echo esc_url(chosoku_anchor('#contact')); ?>" class="btn btn-primary">お問い合わせ</a>
 				</div>
 			</div>
 		</nav>

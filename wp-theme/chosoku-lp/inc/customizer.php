@@ -86,14 +86,30 @@ function chosoku_customize_register($wp_customize) {
 	));
 	$wp_customize->add_setting('chosoku_meta_description', array('sanitize_callback' => 'sanitize_text_field'));
 	$wp_customize->add_control('chosoku_meta_description', array(
-		'label'   => __('メタディスクリプション', 'chosoku-lp'),
-		'section' => 'chosoku_seo',
+		'label'       => __('メタディスクリプション（トップページ）', 'chosoku-lp'),
+		'description' => __('空欄なら既定の文を使います。SEOプラグインを有効にしている場合は、プラグイン側の設定が使われます。', 'chosoku-lp'),
+		'section'     => 'chosoku_seo',
 		'type'    => 'textarea',
+	));
+	$wp_customize->add_setting('chosoku_column_description', array('sanitize_callback' => 'sanitize_text_field'));
+	$wp_customize->add_control('chosoku_column_description', array(
+		'label'       => __('コラム一覧の説明文', 'chosoku-lp'),
+		'description' => __('コラム一覧ページの説明文（検索結果に出る文）。空欄なら既定の文を使います。', 'chosoku-lp'),
+		'section'     => 'chosoku_seo',
+		'type'        => 'textarea',
+	));
+	$wp_customize->add_setting('chosoku_org_name', array('sanitize_callback' => 'sanitize_text_field'));
+	$wp_customize->add_control('chosoku_org_name', array(
+		'label'       => __('運営会社名（検索エンジン向けの情報）', 'chosoku-lp'),
+		'description' => __('入力すると、検索エンジンやAI向けの構造化データに「提供元」として会社名を出します。画面には表示されません。URLは「リンク・URL > 運営会社 URL」を使います。', 'chosoku-lp'),
+		'section'     => 'chosoku_seo',
+		'type'        => 'text',
 	));
 	$wp_customize->add_setting('chosoku_og_image', array('sanitize_callback' => 'esc_url_raw'));
 	$wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'chosoku_og_image', array(
-		'label'   => __('OGP画像（SNSシェア用）', 'chosoku-lp'),
-		'section' => 'chosoku_seo',
+		'label'       => __('OGP画像（SNSシェア用）', 'chosoku-lp'),
+		'description' => __('未設定なら同梱の画像（1200×630）を使います。コラム記事はアイキャッチ画像が優先されます。', 'chosoku-lp'),
+		'section'     => 'chosoku_seo',
 	)));
 }
 add_action('customize_register', 'chosoku_customize_register');
