@@ -84,6 +84,13 @@ function chosoku_customize_register($wp_customize) {
 		'title' => __('SEO / OGP', 'chosoku-lp'),
 		'panel' => 'chosoku_lp',
 	));
+	$wp_customize->add_setting('chosoku_seo_title', array('sanitize_callback' => 'sanitize_text_field'));
+	$wp_customize->add_control('chosoku_seo_title', array(
+		'label'       => __('タイトル（トップページ）', 'chosoku-lp'),
+		'description' => __('検索結果に出るタイトルです。空欄なら既定（不動産調査ソフト 調速（ちょーはや）｜物件調査・役所調査の下調べを効率化）を使います。検索される言葉を前のほうに、30〜35文字程度に収めるのがおすすめです。SEOプラグインを有効にしている場合は、プラグイン側の設定が使われます。', 'chosoku-lp'),
+		'section'     => 'chosoku_seo',
+		'type'        => 'text',
+	));
 	$wp_customize->add_setting('chosoku_meta_description', array('sanitize_callback' => 'sanitize_text_field'));
 	$wp_customize->add_control('chosoku_meta_description', array(
 		'label'       => __('メタディスクリプション（トップページ）', 'chosoku-lp'),

@@ -25,6 +25,32 @@ function chosoku_seo_plugin_active() {
 }
 
 /**
+ * LP（トップページ）のタイトル
+ *
+ * WordPress の既定では「サイト名 – キャッチフレーズ」になり、検索される言葉（不動産調査ソフト・物件調査など）が
+ * 入らないため、トップページだけ専用のタイトルにする。
+ */
+function chosoku_lp_title() {
+	$default = '不動産調査ソフト 調速（ちょーはや）｜物件調査・役所調査の下調べを効率化';
+	$v       = trim((string) get_theme_mod('chosoku_seo_title', ''));
+	return $v !== '' ? $v : $default;
+}
+
+/**
+ * トップページの <title> を差し替える（SEOプラグインが有効なときはプラグインに任せる）
+ *
+ * @param string $title 既定のタイトル（空なら WordPress が組み立てる）
+ * @return string
+ */
+function chosoku_document_title($title) {
+	if (chosoku_seo_plugin_active() || !is_front_page()) {
+		return $title;
+	}
+	return chosoku_lp_title();
+}
+add_filter('pre_get_document_title', 'chosoku_document_title', 20);
+
+/**
  * LP（トップページ）の説明文
  */
 function chosoku_lp_description() {

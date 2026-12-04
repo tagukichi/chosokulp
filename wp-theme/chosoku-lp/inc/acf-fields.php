@@ -239,7 +239,7 @@ function chosoku_register_acf_fields() {
 	);
 	$fields[] = array('key' => 'field_chosoku_sol_eyebrow', 'label' => 'セクション：ラベル', 'name' => 'solution_eyebrow', 'type' => 'text', 'placeholder' => '調速 が、その悩みを1画面に。');
 	$fields[] = array('key' => 'field_chosoku_sol_title', 'label' => 'セクション：見出し', 'name' => 'solution_title', 'type' => 'textarea', 'rows' => 2, 'new_lines' => '', 'instructions' => 'Enterで改行できます。', 'placeholder' => '調査 → 価格判断 → 資料化を、ひとつの流れで支援。');
-	$fields[] = array('key' => 'field_chosoku_sol_lead', 'label' => 'セクション：リード文', 'name' => 'solution_lead', 'type' => 'textarea', 'rows' => 2, 'new_lines' => '', 'placeholder' => 'バラバラだった作業を1画面に集約。住所の入力から価格の判断、お客様に渡す資料づくりまで、業務の流れをソフトウェアが一気通貫で支援します。');
+	$fields[] = array('key' => 'field_chosoku_sol_lead', 'label' => 'セクション：リード文', 'name' => 'solution_lead', 'type' => 'textarea', 'rows' => 2, 'new_lines' => '', 'placeholder' => 'バラバラだった物件調査の作業を1画面に集約。住所の入力から価格の判断、お客様に渡す資料づくりまで、業務の流れをソフトウェアが一気通貫で支援します。');
 
 	for ($n = 1; $n <= 4; $n++) {
 		$d = $sol_defaults[$n];

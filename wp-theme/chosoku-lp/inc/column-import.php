@@ -79,6 +79,32 @@ function chosoku_bundled_columns_pending() {
 }
 
 /**
+ * 「今後は表示しない」を押した時点で未追加だった原稿のスラッグ
+ *
+ * v1.7 までは 1（真偽値）で保存していたため、その場合は当時の同梱分（01〜07）を対象とみなす。
+ *
+ * @return string[]
+ */
+function chosoku_columns_dismissed_slugs() {
+	$v = get_option('chosoku_columns_notice_dismissed');
+	if (is_array($v)) {
+		return array_map('strval', $v);
+	}
+	if (!$v) {
+		return array();
+	}
+	return array(
+		'yakusho-chosa-checklist',
+		'shigaika-chosei-kuiki-kenchiku',
+		'yoto-chiiki-shirabekata',
+		'torihiki-jirei-shirabekata',
+		'setback-2kou-douro',
+		'kaitai-hiyou-mitsumori',
+		'bukken-teian-shiryo',
+	);
+}
+
+/**
  * 管理画面の案内
  */
 function chosoku_bundled_columns_notice() {
@@ -96,11 +122,12 @@ function chosoku_bundled_columns_notice() {
 		echo '</p></div>';
 		return;
 	}
-	if (get_option('chosoku_columns_notice_dismissed')) {
-		return;
-	}
 	$pending = chosoku_bundled_columns_pending();
 	if (empty($pending)) {
+		return;
+	}
+	// 「今後は表示しない」を押したあとでも、テーマの更新で新しい原稿が増えたら、もう一度案内する
+	if (!array_diff(array_keys($pending), chosoku_columns_dismissed_slugs())) {
 		return;
 	}
 	$titles = array();
@@ -215,7 +242,7 @@ function chosoku_dismiss_columns() {
 		wp_die('権限がありません。');
 	}
 	check_admin_referer('chosoku_dismiss_columns');
-	update_option('chosoku_columns_notice_dismissed', 1, false);
+	update_option('chosoku_columns_notice_dismissed', array_keys(chosoku_bundled_columns_pending()), false);
 	wp_safe_redirect(wp_get_referer() ? wp_get_referer() : admin_url());
 	exit;
 }

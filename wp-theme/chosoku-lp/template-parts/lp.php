@@ -206,7 +206,7 @@ $chosoku_video   = chosoku_intro_video(); // 紹介動画（未設定なら null
 			<div class="section-head reveal">
 				<p class="eyebrow"><?php echo chosoku_text('solution_eyebrow', '調速 が、その悩みを1画面に。'); ?></p>
 				<h2 class="section-title"><?php echo chosoku_text('solution_title', '<span class="nobr">調査 → 価格判断 →</span> <span class="nobr">資料化を、</span><span class="nobr">ひとつの流れで支援。</span>'); ?></h2>
-				<p class="section-lead"><?php echo chosoku_text('solution_lead', 'バラバラだった作業を1画面に集約。住所の入力から価格の判断、お客様に渡す資料づくりまで、業務の流れをソフトウェアが一気通貫で支援します。'); ?></p>
+				<p class="section-lead"><?php echo chosoku_text('solution_lead', 'バラバラだった物件調査の作業を1画面に集約。住所の入力から価格の判断、お客様に渡す資料づくりまで、業務の流れをソフトウェアが一気通貫で支援します。'); ?></p>
 			</div>
 
 			<!-- 01 -->

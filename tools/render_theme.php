@@ -282,7 +282,7 @@ function get_footer() { global $THEME, $post; include $THEME . '/footer.php'; }
 function language_attributes() { echo 'lang="ja"'; }
 function body_class() { global $Q; echo 'class="' . esc_attr($Q['type'] === 'front' ? 'home' : $Q['type']) . '"'; }
 function wp_body_open() {}
-function wp_get_document_title() { global $Q; if ($Q['type'] === 'front') { return '調速（ちょーはや）| 不動産調査業務を効率化するクラウド型ソフトウェア'; } if ($Q['post']) { return $Q['post']->post_title . ' | 調速（ちょーはや）'; } return ($Q['type'] === '404' ? 'ページが見つかりません' : 'コラム') . ' | 調速（ちょーはや）'; }
+function wp_get_document_title() { global $Q; $t = apply_filters('pre_get_document_title', ''); if ($t !== '') { return $t; } if ($Q['type'] === 'front') { return 'ちょーはや – 不動産調査をスマートに。'; } if ($Q['post']) { return $Q['post']->post_title . ' | 調速（ちょーはや）'; } return ($Q['type'] === '404' ? 'ページが見つかりません' : 'コラム') . ' | 調速（ちょーはや）'; }
 function wp_head() {
 	global $STATIC, $Q;
 	echo '<title>' . esc_html(wp_get_document_title()) . '</title>' . "\n";

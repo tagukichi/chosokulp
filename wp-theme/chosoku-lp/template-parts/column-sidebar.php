@@ -56,7 +56,7 @@ $chosoku_list_url   = chosoku_column_url();
 		<section class="side-box side-cta">
 			<img class="side-cta-logo" src="<?php echo esc_url(get_theme_file_uri('assets/img/logo-chohaya.png')); ?>" alt="調速（ちょーはや）" width="795" height="220" loading="lazy">
 			<p class="side-cta-text">不動産調査業務を支援するクラウド型ソフトウェア。住所の入力から、価格判断・提案資料・案件管理までをひとつの流れで。</p>
-			<a href="<?php echo esc_url(home_url('/')); ?>" class="btn btn-primary btn-block">調速について見る</a>
+			<a href="<?php echo esc_url(home_url('/')); ?>" class="btn btn-primary btn-block">不動産調査ソフト「調速」を見る</a>
 			<a href="<?php echo esc_url(home_url('/') . '#contact'); ?>" class="side-cta-link">お問い合わせ →</a>
 		</section>
 	</div>
